@@ -8,7 +8,7 @@
         version = "1.002";
         src = pkgs.fetchzip {
           url = "https://typographic.systems/download/ObelMono-${finalAttrs.version}-ttf.zip";
-          hash = "sha256-wgZbh1eSb26Qy/Zj8J38/KNmnZkDGmQ3JXzaeUvz3Hw=";
+          hash = "sha256-9rnpFs9QKpBF9BpItYAEoGqXSlTSBOGx/w3Co3zT9yg=";
         };
 
         installPhase = ''
