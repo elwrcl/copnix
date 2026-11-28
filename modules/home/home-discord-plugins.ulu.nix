@@ -31,7 +31,6 @@
             enable = true;
             volume = 10.0;
           };
-          fixYoutubeEmbeds.enable = true;
           gifCollections.enable = true;
           messageLinkEmbeds.enable = true;
           newPluginsManager.enable = true;
@@ -67,7 +66,6 @@
             multiplier = 2.0;
           };
           whosWatching.enable = true;
-          youtubeAdblock.enable = true;
         };
       };
     };
