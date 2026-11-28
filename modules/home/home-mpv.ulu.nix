@@ -9,12 +9,19 @@
     }:
     let
       cfg = config.elars.mpv;
+      mpv-unwrapped =
+        if cfg.vapoursynth then
+          pkgs.mpv-unwrapped.override { vapoursynthSupport = true; }
+        else
+          pkgs.mpv-unwrapped;
       withScripts = pkgs.mpv.override {
-        mpv-unwrapped =
-          if cfg.vapoursynth then
-            pkgs.mpv-unwrapped.override { vapoursynthSupport = true; }
-          else
-            pkgs.mpv-unwrapped;
+        inherit mpv-unwrapped;
+        extraMakeWrapperArgs = lib.optionals cfg.vapoursynth [
+          "--prefix"
+          "LD_LIBRARY_PATH"
+          ":"
+          "${lib.getLib mpv-unwrapped.vapoursynth}/lib"
+        ];
         scripts = with pkgs.mpvScripts; [
           uosc
           thumbfast
