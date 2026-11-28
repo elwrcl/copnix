@@ -5,6 +5,8 @@
     {
       programs.nushell = {
         enable = true;
+        # nu is started from zsh (home-zsh-nu-handoff), so session vars are already inherited.
+        loadSessionVariables = false;
 
         shellAliases = {
           ls = "eza --icons --group-directories-first";
