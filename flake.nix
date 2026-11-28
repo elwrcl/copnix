@@ -33,10 +33,6 @@
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nixcord = {
       url = "github:FlameFlag/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -72,6 +68,9 @@
     };
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell/cachix";
+    };
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
     };
     nyi = {
       url = "github:elwrcl/nyi";
