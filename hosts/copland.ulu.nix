@@ -14,10 +14,7 @@ in
       inputs.home-manager.nixosModules.home-manager
 
       {
-        nixpkgs.config = {
-          allowUnfree = true;
-          permittedInsecurePackages = [ "radicle-node-1.10.3" ];
-        };
+        nixpkgs.config.allowUnfree = true;
         home-manager = {
           useGlobalPkgs = true;
           useUserPackages = true;
@@ -74,7 +71,6 @@ in
               config.flake.homeModules.home-jujutsu-watchman
               config.flake.homeModules.home-jujutsu-signing
               config.flake.homeModules.home-gh
-              config.flake.homeModules.home-radicle
               config.flake.homeModules.home-agents
               config.flake.homeModules.home-ghidra
               config.flake.homeModules.home-zsh
@@ -82,11 +78,13 @@ in
               config.flake.homeModules.home-shell-tools
               config.flake.homeModules.home-cursor
               config.flake.homeModules.home-icons
-              config.flake.homeModules.home-browser-zen
               config.flake.homeModules.home-browser-helium
               config.flake.homeModules.home-mimeapps
               config.flake.homeModules.home-file-manager
               config.flake.homeModules.home-file-manager-actions
+              config.flake.homeModules.home-file-manager-luciole
+              config.flake.homeModules.home-file-manager-luciole-scripts
+              config.flake.homeModules.home-terminal-exec
               config.flake.homeModules.home-gdrive-rclone
               config.flake.homeModules.home-keepassxc
               config.flake.homeModules.home-keepassxc-helium
@@ -158,6 +156,7 @@ in
       config.flake.nixosModules.desktop-display-theme
       config.flake.nixosModules.desktop-audio
       config.flake.nixosModules.desktop-niri
+      config.flake.nixosModules.desktop-portal-luciole
       config.flake.nixosModules.desktop-xdg-mime
       config.flake.nixosModules.gaming-steam
       config.flake.nixosModules.gaming-gamemode
@@ -190,11 +189,6 @@ in
           "/share/mime"
           "/share/X11"
         ];
-
-        age.secrets.radicle-key = {
-          file = ../modules/nixos/common/secrets/radicle.age;
-          owner = "elars";
-        };
       }
     ];
   };
