@@ -51,7 +51,7 @@
           # LAUNCHERS
           "Mod+Return".action.spawn = [ "ghostty" ];
           "Mod+W".action.spawn = [ "helium" ];
-          "Mod+E".action.spawn = [ "dolphin" ];
+          "Mod+E".action.spawn = [ "luciole" ];
           "Mod+Z".action.spawn = [ "zeditor" ];
           "Mod+Alt+V".action.spawn = [ "pavucontrol" ];
           "Mod+Shift+V".action.spawn-sh = "noctalia msg panel-toggle clipboard";

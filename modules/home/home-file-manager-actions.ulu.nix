@@ -542,13 +542,22 @@
         );
     in
     {
-      home.packages = [ fmActions ];
+      options.elars.fileManager.actions = lib.mkOption {
+        type = lib.types.listOf lib.types.attrs;
+        default = actions;
+        readOnly = true;
+        description = "Context-menu action catalog; commands use desktop-entry %f/%F field codes.";
+      };
 
-      xdg.dataFile = builtins.listToAttrs (
-        map (a: {
-          name = "kio/servicemenus/${a.id}.desktop";
-          value.text = mkServiceMenu a;
-        }) actions
-      );
+      config = {
+        home.packages = [ fmActions ];
+
+        xdg.dataFile = builtins.listToAttrs (
+          map (a: {
+            name = "kio/servicemenus/${a.id}.desktop";
+            value.text = mkServiceMenu a;
+          }) actions
+        );
+      };
     };
 }
