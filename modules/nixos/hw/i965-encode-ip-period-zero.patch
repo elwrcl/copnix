@@ -1,0 +1,17 @@
+--- a/src/i965_encoder.c	2026-12-02 12:45:25.610245261 +0300
++++ b/src/i965_encoder.c	2026-12-02 12:45:25.670246031 +0300
+@@ -896,6 +896,14 @@
+ 	if (!seq_param)
+ 		goto error;
+ 
++	/*
++	 * ip_period == 0 means "no B-frames" (IPPP...) for some clients
++	 * (e.g. ChromeOS cros-codecs, used by Discord). The BRC/GOP code below
++	 * rejects 0 and divides by it, so treat it as the equivalent 1.
++	 */
++	if (seq_param->ip_period == 0)
++		seq_param->ip_period = 1;
++
+ 	if (seq_param->level_idc != encoder_context->codec_level &&
+ 		!i965_avc_level_is_valid(seq_param->level_idc)) {
+ 		i965_log_info(ctx, "VAEncSequenceParameterBufferH264.level_idc (%d) does not appear to be valid.\n",
