@@ -99,6 +99,7 @@ in
               config.flake.homeModules.home-thunderbird
               config.flake.homeModules.home-obsidian
               config.flake.homeModules.home-obsidian-icloud-sync
+              config.flake.homeModules.home-launcher
               config.flake.homeModules.home-mpv
               config.flake.homeModules.home-mpv-intel-hard
               config.flake.homeModules.home-mpv-svp
@@ -130,6 +131,8 @@ in
       config.flake.nixosModules.common-hardening
       config.flake.nixosModules.hw-bluetooth
       config.flake.nixosModules.hw-graphics
+      config.flake.nixosModules.hw-i965-encode-ip-period
+      config.flake.nixosModules.hw-i965-import-drm-prime-2
       config.flake.nixosModules.hw-intel-hard
       config.flake.nixosModules.hw-ivb-drivers
       config.flake.nixosModules.hw-i915-lab
