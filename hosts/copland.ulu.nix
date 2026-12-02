@@ -122,6 +122,9 @@ in
       { elars.expectedHostName = "copland"; }
       # pool
       config.flake.nixosModules.common-boot
+      config.flake.nixosModules.common-journald
+      config.flake.nixosModules.common-coredump
+      config.flake.nixosModules.common-fsck-boot
       config.flake.nixosModules.common-bootvine
       config.flake.nixosModules.common-kernel
       config.flake.nixosModules.common-hardening

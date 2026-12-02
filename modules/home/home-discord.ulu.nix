@@ -1,11 +1,16 @@
 { ... }:
 {
   flake.homeModules.home-discord =
-    { inputs, ... }:
+    { config, inputs, ... }:
+    let
+      equibopDir = config.programs.nixcord.equibop.configDir;
+    in
     {
       imports = [
         inputs.nixcord.homeModules.nixcord
       ];
+      home.file."${equibopDir}/settings.json".force = true;
+      home.file."${equibopDir}/state.json".force = true;
       programs.nixcord = {
         enable = true;
         discord.silenceNoModClientWarning = true;
