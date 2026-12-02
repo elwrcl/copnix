@@ -17,21 +17,45 @@
     "sd_mod"
   ];
   boot.initrd.kernelModules = [ "i915" ];
-  boot.initrd.supportedFilesystems = [ "bcachefs" ];
+  boot.initrd.supportedFilesystems = [ "btrfs" ];
   boot.kernelModules = [
     "kvm-intel"
     "ntsync"
   ];
   boot.supportedFilesystems = [
-    "bcachefs"
+    "btrfs"
     "xfs"
   ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/8cdde938-a457-4a54-976c-851cc72944b3";
-    fsType = "bcachefs";
-    options = [ "inodes_32bit" ];
+    device = "/dev/disk/by-uuid/f68d1d6a-8c29-4f15-9783-d39a01e2fb34";
+    fsType = "btrfs";
+    options = [
+      "subvol=@"
+      "compress=zstd"
+      "noatime"
+    ];
+  };
+
+  fileSystems."/home" = {
+    device = "/dev/disk/by-uuid/f68d1d6a-8c29-4f15-9783-d39a01e2fb34";
+    fsType = "btrfs";
+    options = [
+      "subvol=@home"
+      "compress=zstd"
+      "noatime"
+    ];
+  };
+
+  fileSystems."/nix" = {
+    device = "/dev/disk/by-uuid/f68d1d6a-8c29-4f15-9783-d39a01e2fb34";
+    fsType = "btrfs";
+    options = [
+      "subvol=@nix"
+      "compress=zstd"
+      "noatime"
+    ];
   };
 
   fileSystems."/mnt/HDD/linuxdata" = {
@@ -45,8 +69,12 @@
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/1B3D-5A7D";
+    device = "/dev/disk/by-uuid/EDB9-70BB";
     fsType = "vfat";
+    options = [
+      "fmask=0077"
+      "dmask=0077"
+    ];
   };
 
   networking.useDHCP = lib.mkDefault true;
