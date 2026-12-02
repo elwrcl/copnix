@@ -6,6 +6,8 @@
       keybinds = [
         "alt+r=reload_config"
 
+        "ctrl+enter=unbind"
+
         "ctrl+shift+q=close_surface"
 
         "ctrl+shift+t=new_tab"

@@ -124,8 +124,8 @@ in
       config.flake.nixosModules.common-boot
       config.flake.nixosModules.common-journald
       config.flake.nixosModules.common-coredump
-      config.flake.nixosModules.common-fsck-boot
       config.flake.nixosModules.common-bootvine
+      config.flake.nixosModules.common-bootvine-switch-guard
       config.flake.nixosModules.common-kernel
       config.flake.nixosModules.common-hardening
       config.flake.nixosModules.hw-bluetooth
@@ -135,6 +135,8 @@ in
       config.flake.nixosModules.hw-i915-lab
       config.flake.nixosModules.hw-udev
       config.flake.nixosModules.hw-keychron
+      config.flake.nixosModules.hw-btrfs-scrub
+      config.flake.nixosModules.hw-btrfs-journal-nocow
       config.flake.nixosModules.net-network-manager
       config.flake.nixosModules.net-dpi-evasion
       config.flake.nixosModules.net-uxplay
@@ -157,6 +159,7 @@ in
       config.flake.nixosModules.common-kmscon
       config.flake.nixosModules.desktop-display
       config.flake.nixosModules.desktop-display-theme
+      config.flake.nixosModules.desktop-kmscon-theme
       config.flake.nixosModules.desktop-audio
       config.flake.nixosModules.desktop-niri
       config.flake.nixosModules.desktop-portal-luciole
