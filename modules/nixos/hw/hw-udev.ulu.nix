@@ -6,8 +6,9 @@
       programs.gpu-screen-recorder.enable = true;
       services.udisks2.enable = true;
       services.gvfs.enable = true;
-      # Passwordless mount/unlock/eject for wheel in the local active session
-      # only; formatting, partitioning, secure erase etc. still ask.
+      services.udev.extraRules = ''
+        SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2dc8", MODE="0666", GROUP="users", TAG+="uaccess"
+      '';
       security.polkit.extraConfig = ''
         polkit.addRule(function(action, subject) {
             var allowed = [
