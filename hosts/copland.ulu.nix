@@ -74,6 +74,7 @@ in
               config.flake.homeModules.home-agents
               config.flake.homeModules.home-ghidra
               config.flake.homeModules.home-godot
+              #config.flake.homeModules.home-unity
               config.flake.homeModules.home-zsh
               config.flake.homeModules.home-zsh-nu-handoff
               config.flake.homeModules.home-shell-tools
