@@ -46,9 +46,8 @@
         enableZshIntegration = true;
 
         settings = {
-          # nerd glyphs come from ghostty's embedded symbols font
-          font-family = "Obel Mono";
-          font-size = 11;
+          font-family = "JetBrainsMono Nerd Font";
+          font-size = 12;
 
           window-padding-x = 10;
           window-padding-y = 10;
