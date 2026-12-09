@@ -1,11 +1,13 @@
 # copnix
 
-T430 nixos pro config:
+ivybridge t430 nixos config:
 
-- `copland`: NixOS (x86_64-linux)
+- `copland`: (x86_64-linux)
 
-## Rebuild
+## for building
 
 ```bash
-nh os switch .       # nixos
+rebuild       # nixos
 ```
+
+## thank you for reading
