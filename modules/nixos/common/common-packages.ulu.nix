@@ -16,30 +16,20 @@
         gparted-full
         moonlight-qt
         qbittorrent
-        obs-studio
         picotool
+        spotifast
         sunshine
         zapfast
         loupe
         gimp
         wine
 
-        # kde
-        kdePackages.kdegraphics-thumbnailers
+        # kde slop
         kdePackages.plasma-integration
-        kdePackages.breeze-icons
         kdePackages.kio-extras
         kdePackages.kdenlive
         kdePackages.qtwayland
-        kdePackages.kio-admin
-        kdePackages.kio-fuse
-        kdePackages.kservice
-        kdePackages.konsole
-        kdePackages.dolphin
-        kdePackages.qtsvg
-        kdePackages.ark
         kdePackages.kio
-        kdePackages.kdf
 
         # utils
         poppler-utils
@@ -62,7 +52,6 @@
         ifuse
 
         # agents
-        github-copilot-cli
         claude-code
 
         # cli
