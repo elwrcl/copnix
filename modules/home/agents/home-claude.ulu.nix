@@ -366,9 +366,6 @@
           env.DISABLE_AUTOUPDATER = "1";
           env.DISABLE_ERROR_REPORTING = "1";
           env.DISABLE_INSTALLATION_CHECKS = "1";
-          # env.DISABLE_TELEMETRY = "1";
-
-          # tools: jj workspaces track claude-code's own git-style worktrees.
           hooks.WorktreeCreate = singleton {
             hooks = singleton {
               type = "command";
@@ -400,30 +397,30 @@
           spinnerVerbs.mode = "replace";
           spinnerVerbs.verbs = [
             "Redeeming"
-            "Clodding"
+            "Klaudizma"
             "Burningtokens"
             "Slopping"
             "Clanking"
             "Flushing"
-            "4get"
+            "Collecting Pages"
             "Larping"
             "Ignoring"
             "Increasing ram prices"
             "Making shit up"
             "Hallucinating"
-            "Esef thinking"
+            "Teleporting to Gensokyo"
             "Doing something"
-            "Bain mode"
-            "Nixxing"
-            "Nixified"
-            "Informing Systemd"
-            "Outsourcing to Caledonia HQ"
-            "Compiling Kernel"
+            "Swearing to esef"
+            "Patching up Fumos"
+            "Reading Archwiki"
+            "Removing Bootloader"
+            "Rendering Ankara"
+            "Compiling Shaders"
             "Absolute Cinema"
-            "Trvth Nvke"
-            "Glory to Caledonia"
-            "Mohamed Salah hat-trick"
-            "Ring ding ding ding -seb"
+            "Playing Versus"
+            "Proving Riemann hypothesis"
+            "Self Destructing"
+            "Curing Cyberpsychosis"
           ];
         };
     in
