@@ -197,11 +197,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795794959,
-        "narHash": "sha256-nP6lmhrCcrtFGlhzgc6c403yRySFOatFSxoIpLXLUE4=",
+        "lastModified": 1796929156,
+        "narHash": "sha256-C7J9WxQbXkqHriDSNnvlRVaGZIE2gy5fuqkwyW3jN3U=",
         "owner": "elwrcl",
         "repo": "heliux",
-        "rev": "e2c60955de903fecaa2b4dd976ba0ab70312c1ec",
+        "rev": "d1c8656717aafb519afe29ca9efc48fb611b824a",
         "type": "github"
       },
       "original": {
