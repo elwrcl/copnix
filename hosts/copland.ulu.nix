@@ -156,6 +156,7 @@ in
       config.flake.nixosModules.service-scx-soryu
       config.flake.nixosModules.service-security
       config.flake.nixosModules.service-ssh
+      config.flake.nixosModules.service-tailscale-operator
       config.flake.nixosModules.service-usbmuxd
       config.flake.nixosModules.common-locale
       config.flake.nixosModules.common-nix
