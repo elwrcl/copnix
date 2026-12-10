@@ -11,7 +11,7 @@
           key = "5EA48F7312A42B84";
           behavior = "drop";
         };
-        git.sign-on-push = true;
+        revsets.git-sign-on-push = "~signed() & mine()";
       };
     };
 }

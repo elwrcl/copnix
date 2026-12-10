@@ -1,11 +1,8 @@
 { ... }:
 {
   flake.homeModules.home-gh =
-    { ... }:
+    { pkgs, ... }:
     {
-      programs.gh = {
-        enable = true;
-        settings.version = 1;
-      };
+      home.packages = [ pkgs.gh ];
     };
 }
