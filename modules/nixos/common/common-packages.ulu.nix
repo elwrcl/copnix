@@ -13,11 +13,12 @@
         onlyoffice-desktopeditors
         telegram-desktop
         prismlauncher
+        speedtest-cli
         gparted-full
         moonlight-qt
         qbittorrent
-        picotool
         spotifast
+        picotool
         sunshine
         zapfast
         loupe
@@ -34,8 +35,8 @@
         # utils
         poppler-utils
         wl-clipboard
-        playerctl
         wf-recorder
+        playerctl
         tesseract
         mpvpaper
         swappy
