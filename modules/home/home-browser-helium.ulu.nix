@@ -8,7 +8,7 @@
       programs.helium = {
         enable = true;
         defaultBrowser = true;
-        package = inputs.helium.packages.${system}.helium-widevine;
+        package = inputs.helium.packages.${system}.helium;
 
         extensions = [
           {
