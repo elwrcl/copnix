@@ -22,6 +22,7 @@
 !*.yml
 !*.json
 !*.glsl
+!*.c
 !*.py
 !*.css
 !*.patch
