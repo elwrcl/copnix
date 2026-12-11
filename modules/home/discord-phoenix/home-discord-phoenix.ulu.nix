@@ -1,0 +1,114 @@
+{ ... }:
+{
+  # Discord Phoenix
+  #   app-X.Y.Z/     Canary hosts (app-0.0.0 is the seed below)
+  #   phoenix-X.Y.Z/ Phoenix builds the updater installs
+  #   userdata/      shared profile
+  flake.homeModules.home-discord-phoenix =
+    { pkgs, ... }:
+    let
+      distro = pkgs.fetchurl {
+        url = "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2573/full.distro";
+        hash = "sha256-1SIViOF1zWySKCYGEIAok2y2DGpEW2eKv1O8vBg+V+U=";
+      };
+
+      icon = pkgs.runCommand "discord-phoenix-icon" { } ''
+        ${pkgs.brotli}/bin/brotli -d < ${distro} \
+          | ${pkgs.gnutar}/bin/tar xf - --wildcards --strip-components=1 '*/discord.png'
+        install -Dm644 discord.png $out/share/icons/hicolor/256x256/apps/discord-phoenix.png
+      '';
+
+      conformanceShim = pkgs.stdenv.mkDerivation {
+        pname = "vk-conformance-shim";
+        version = "1";
+        dontUnpack = true;
+        buildInputs = [ pkgs.vulkan-headers ];
+        buildPhase = ''
+          $CC -shared -fPIC -O2 -fvisibility=hidden \
+            -o libconformance_shim.so ${./conformance_shim.c}
+        '';
+        installPhase = ''
+          install -Dm755 libconformance_shim.so $out/lib/libconformance_shim.so
+          mkdir -p $out/share/vulkan/explicit_layer.d
+          cat > $out/share/vulkan/explicit_layer.d/VK_LAYER_TEST_conformance_shim.json <<JSON
+          {"file_format_version":"1.0.0","layer":{"name":"VK_LAYER_TEST_conformance_shim","type":"GLOBAL",
+           "library_path":"$out/lib/libconformance_shim.so","api_version":"1.3.0","implementation_version":"1",
+           "description":"Report conformanceVersion 1.3 for hasvk",
+           "functions":{"vkGetInstanceProcAddr":"shim_GetInstanceProcAddr","vkGetDeviceProcAddr":"shim_GetDeviceProcAddr"}}}
+          JSON
+        '';
+      };
+
+      launch = pkgs.writeShellScript "discord-phoenix-launch" ''
+        set -eu
+        ROOT="$HOME/.local/share/discordcanary-phoenix"
+        if [ ! -x "$ROOT/app-0.0.0/DiscordCanary" ]; then
+          mkdir -p "$ROOT/app-0.0.0"
+          ${pkgs.brotli}/bin/brotli -d < ${distro} \
+            | ${pkgs.gnutar}/bin/tar xf - --strip-components=1 -C "$ROOT/app-0.0.0"
+          chmod -R u+w "$ROOT/app-0.0.0"
+        fi
+        export DISCORD_USER_DATA_DIR="$ROOT/userdata"
+        mkdir -p "$DISCORD_USER_DATA_DIR"
+        export LD_LIBRARY_PATH="/run/opengl-driver/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+        export VK_ADD_DRIVER_FILES=/run/opengl-driver/share/vulkan/icd.d
+
+        PHX=$(ls -d "$ROOT"/phoenix-* 2>/dev/null | sort -V | tail -1)
+        if [ "''${1:-}" = "--host" ] || [ -z "$PHX" ]; then
+          [ "''${1:-}" = "--host" ] && shift
+          APP=$(ls -d "$ROOT"/app-* | sort -V | tail -1)
+          export LD_LIBRARY_PATH="$APP:$LD_LIBRARY_PATH"
+          exec "$APP/DiscordCanary" \
+            ''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true} "$@"
+        fi
+
+        export VK_ADD_LAYER_PATH="${conformanceShim}/share/vulkan/explicit_layer.d"
+        export VK_INSTANCE_LAYERS=VK_LAYER_TEST_conformance_shim
+        export ZED_DEVICE_ID=0166 # gpui's GPU blocklist does not know about IVB
+        if [ -z "''${PHOENIX_VAAPI:-}" ]; then
+          export LIBVA_DRIVER_NAME=none LIBVA_DRIVERS_PATH=/nonexistent
+        fi
+        exec "$PHX/DiscordCanary" "$@"
+      '';
+
+      discord-phoenix = pkgs.buildFHSEnv {
+        name = "discord-phoenix";
+        targetPkgs =
+          p:
+          (p.discord-canary.unwrappedDiscord.passthru.targetPkgs p)
+          ++ (with p; [
+            vulkan-loader
+            libva
+            pipewire
+            wayland
+            libglvnd
+            openssl
+            zlib
+            sqlite
+            gst_all_1.gstreamer
+            gst_all_1.gst-plugins-base
+            gst_all_1.gst-plugins-good
+            gst_all_1.gst-plugins-bad
+            gst_all_1.gst-libav
+          ]);
+        runScript = launch;
+      };
+    in
+    {
+      home.packages = [
+        discord-phoenix
+        icon
+      ];
+
+      xdg.desktopEntries.discord-phoenix = {
+        name = "Discord Phoenix";
+        genericName = "All-in-one cross-platform voice and text chat";
+        exec = "discord-phoenix %U";
+        icon = "discord-phoenix";
+        categories = [
+          "Network"
+          "InstantMessaging"
+        ];
+      };
+    };
+}
