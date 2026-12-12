@@ -74,7 +74,6 @@ in
               config.flake.homeModules.home-agents
               config.flake.homeModules.home-ghidra
               config.flake.homeModules.home-godot
-              #config.flake.homeModules.home-unity
               config.flake.homeModules.home-zsh
               config.flake.homeModules.home-zsh-nu-handoff
               config.flake.homeModules.home-shell-tools
@@ -114,6 +113,7 @@ in
               config.flake.homeModules.desktop-niri-general
               config.flake.homeModules.desktop-niri-keybinds
               config.flake.homeModules.desktop-niri-rules
+              #config.flake.homeModules.home-unity
             ];
             home.username = "elars";
             home.homeDirectory = "/home/elars";
@@ -179,6 +179,7 @@ in
       config.flake.nixosModules.common-git
       config.flake.nixosModules.common-agenix
       config.flake.nixosModules.common-packages
+      #config.flake.nixosModules.gaming-waydroid
       #config.flake.nixosModules.common-spotifast
       # import
       inputs.helium.nixosModules.helium
