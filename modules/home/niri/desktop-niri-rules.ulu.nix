@@ -51,8 +51,8 @@
             open-floating = true;
             open-focused = false;
             default-floating-position = {
-              x = 5;
-              y = 5;
+              x = 0;
+              y = 0;
               "relative-to" = "bottom-right";
             };
           }
