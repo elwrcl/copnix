@@ -165,6 +165,7 @@ in
       config.flake.nixosModules.common-fonts
       config.flake.nixosModules.common-kmscon
       config.flake.nixosModules.desktop-display
+      config.flake.nixosModules.desktop-display-kmscon
       config.flake.nixosModules.desktop-display-theme
       config.flake.nixosModules.desktop-kmscon-theme
       config.flake.nixosModules.desktop-audio
