@@ -17,6 +17,9 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    # no `follows`: keeps the store paths identical to install.determinate.systems cache
+    determinate-nix.url = "github:DeterminateSystems/nix-src";
+
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
