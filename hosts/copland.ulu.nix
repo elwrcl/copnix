@@ -161,6 +161,7 @@ in
       config.flake.nixosModules.service-usbmuxd
       config.flake.nixosModules.common-locale
       config.flake.nixosModules.common-nix
+      config.flake.nixosModules.common-nix-determinate
       config.flake.nixosModules.common-nix-access-tokens
       config.flake.nixosModules.common-fonts
       config.flake.nixosModules.common-kmscon
