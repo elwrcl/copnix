@@ -166,7 +166,6 @@ in
       config.flake.nixosModules.common-fonts
       config.flake.nixosModules.common-kmscon
       config.flake.nixosModules.desktop-display
-      config.flake.nixosModules.desktop-display-kmscon
       config.flake.nixosModules.desktop-display-theme
       config.flake.nixosModules.desktop-kmscon-theme
       config.flake.nixosModules.desktop-audio
@@ -181,6 +180,7 @@ in
       config.flake.nixosModules.common-git
       config.flake.nixosModules.common-agenix
       config.flake.nixosModules.common-packages
+      #config.flake.nixosModules.desktop-display-kmscon
       #config.flake.nixosModules.gaming-waydroid
       #config.flake.nixosModules.common-spotifast
       # import

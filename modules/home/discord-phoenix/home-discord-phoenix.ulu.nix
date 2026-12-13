@@ -5,8 +5,15 @@
   #   phoenix-X.Y.Z/ Phoenix builds the updater installs
   #   userdata/      shared profile
   flake.homeModules.home-discord-phoenix =
-    { pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
+      cfg = config.elars.discordPhoenix;
+
       distro = pkgs.fetchurl {
         url = "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2573/full.distro";
         hash = "sha256-1SIViOF1zWySKCYGEIAok2y2DGpEW2eKv1O8vBg+V+U=";
@@ -68,6 +75,7 @@
         if [ -z "''${PHOENIX_VAAPI:-}" ]; then
           export LIBVA_DRIVER_NAME=none LIBVA_DRIVERS_PATH=/nonexistent
         fi
+        ${lib.concatStrings (lib.mapAttrsToList (k: v: "export ${k}=\"${v}\"\n") cfg.env)}
         exec "$PHX/DiscordCanary" "$@"
       '';
 
@@ -95,12 +103,21 @@
       };
     in
     {
-      home.packages = [
+      options.elars.discordPhoenix.env = lib.mkOption {
+        type = lib.types.attrsOf lib.types.str;
+        default = { };
+        description = ''
+          Variables exported for Phoenix only (not the Canary host), inside
+          double quotes, so `$ROOT` (the install root) and `$HOME` expand.
+        '';
+      };
+
+      config.home.packages = [
         discord-phoenix
         icon
       ];
 
-      xdg.desktopEntries.discord-phoenix = {
+      config.xdg.desktopEntries.discord-phoenix = {
         name = "Discord Phoenix";
         genericName = "All-in-one cross-platform voice and text chat";
         exec = "discord-phoenix %U";
