@@ -12,6 +12,31 @@
       ly = config.services.displayManager.ly;
       mkKeyValue =
         k: v: if lib.isBool v then (lib.optionalString (!v) "no-") + k else "${k}=${toString v}";
+      kmsconPackage = kmscon.package.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace src/seat.c \
+            --replace-fail \
+              'static void seat_input_event(struct input *input, struct input_key_event *ev, void *data)
+          {' \
+              'static void seat_background_guard(struct input *input, struct input_key_event *ev, void *data)
+          {
+          	struct kmscon_seat *seat = data;
+
+          	if (seat->awake && !seat->foreground)
+          		ev->handled = true;
+          }
+
+          static void seat_input_event(struct input *input, struct input_key_event *ev, void *data)
+          {' \
+            --replace-fail \
+              '	seat->vt = uterm_vt_allocate(' \
+              '	ret = input_register_key_cb(seat->input, seat_background_guard, seat);
+          	if (ret)
+          		goto err_input;
+
+          	seat->vt = uterm_vt_allocate('
+        '';
+      });
       configDir = pkgs.writeTextFile {
         name = "kmscon-ly-config";
         destination = "/kmscon.conf";
@@ -41,7 +66,7 @@
 
       services.displayManager.generic.execCmd = lib.mkForce (
         lib.concatStringsSep " " [
-          "exec ${lib.getExe kmscon.package}"
+          "exec ${lib.getExe kmsconPackage}"
           "--configdir ${configDir}"
           "--vt=tty${toString ly.settings.tty}"
           "--login --"
