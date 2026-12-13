@@ -11,6 +11,7 @@
       environment.systemPackages = with pkgs; [
         # random
         onlyoffice-desktopeditors
+        whatsapp-electron
         telegram-desktop
         prismlauncher
         speedtest-cli
@@ -20,7 +21,6 @@
         spotifast
         picotool
         sunshine
-        zapfast
         loupe
         gimp
         wine
