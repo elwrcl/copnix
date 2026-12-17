@@ -3,8 +3,6 @@
   flake.nixosModules.desktop-display =
     { ... }:
     {
-      # No X server: niri is Wayland, X clients go through xwayland-satellite
-      # (which brings its own Xwayland). xkb below still feeds kmscon.
       services.displayManager.ly = {
         enable = true;
         settings = {
@@ -15,6 +13,7 @@
           hide_borders = false;
           margin_box_h = 2;
           margin_box_v = 1;
+          tty = 1;
         };
       };
 
