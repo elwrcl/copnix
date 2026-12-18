@@ -926,11 +926,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795381600,
-        "narHash": "sha256-l1sL78t/L4IM4lyksFDfcjZ558gJkBRGpCNgp1IaTr8=",
+        "lastModified": 1797608738,
+        "narHash": "sha256-w7hJ2lADRtWIKcDhqXmaTgK+qRY1G8Un3BQEYuXaNP4=",
         "owner": "elwrcl",
         "repo": "valw",
-        "rev": "b0d0f999025e98f0527c5c5150a2e6e61cd95067",
+        "rev": "93d42f00d95c76058a66ecbd75fb1a37bf42e33b",
         "type": "github"
       },
       "original": {
