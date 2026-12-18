@@ -13,6 +13,7 @@
               "backdrop"
             ];
           }
+          { command = [ "valw" "gamebar" ]; }
           {
             command = [
               "qs"

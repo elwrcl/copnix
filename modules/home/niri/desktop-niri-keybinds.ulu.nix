@@ -60,6 +60,18 @@
           "Print".action.spawn = [ "valw" "screen" ];
           "Mod+Shift+W".action.spawn = [ "valw" "window" ];
           "Mod+Shift+Z".action.spawn = [ "valw" "zoom" ];
+          "Alt+Z" = {
+            repeat = false;
+            action.spawn = [ "valw" "gamebar" "toggle" ];
+          };
+          "Alt+F9" = {
+            repeat = false;
+            action.spawn = [ "valw" "gamebar" "record" ];
+          };
+          "Alt+F10" = {
+            repeat = false;
+            action.spawn = [ "valw" "gamebar" "save" ];
+          };
           "Mod+Shift+T".action.spawn = [
             "noctalia"
             "msg"
