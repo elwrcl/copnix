@@ -383,10 +383,10 @@
     "ivb-drivers": {
       "flake": false,
       "locked": {
-        "lastModified": 1797257629,
-        "narHash": "sha256-TmNs6v5gaWvwpVXROxmojQCPIFBTSklkWqVkxKTDPfs=",
-        "rev": "ccfa3c689e31015c1bff6c6b34b3f465b350e77b",
-        "revCount": 11,
+        "lastModified": 1797810284,
+        "narHash": "sha256-CnXYQBo+0FstaO1Yl80rXQ1Slnxk6nsjMZaS1+QaVOA=",
+        "rev": "9b46f32139593566dbc6ca12a8d11a8c08169fe7",
+        "revCount": 12,
         "type": "git",
         "url": "file:///mnt/HDD/linuxdata/Projects_XFS/Drivers/ivb-drivers-bin"
       },
