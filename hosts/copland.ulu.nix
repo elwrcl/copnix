@@ -171,6 +171,7 @@ in
       config.flake.nixosModules.desktop-audio
       config.flake.nixosModules.desktop-niri
       config.flake.nixosModules.desktop-portal-luciole
+      config.flake.nixosModules.desktop-ayugram
       config.flake.nixosModules.desktop-xdg-mime
       config.flake.nixosModules.gaming-steam
       config.flake.nixosModules.gaming-gamemode
