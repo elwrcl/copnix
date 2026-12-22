@@ -13,7 +13,6 @@
       home.file."${equibopDir}/state.json".force = true;
       programs.nixcord = {
         enable = true;
-        discord.silenceNoModClientWarning = true;
         config.useQuickCss = true;
         equibop = {
           enable = true;

@@ -46,6 +46,23 @@
         '';
       };
 
+      # i965 with its encode entrypoints hidden: Phoenix ranks vulkan-vaapi
+      # (~20 ms/frame on IVB) above vulkan-video (hasvk, ~1 ms), and hiding all
+      # of VA-API would also take away H.264 decode (streams and inline video).
+      vaDecodeOnly = pkgs.stdenv.mkDerivation {
+        pname = "va-decode-only";
+        version = "1";
+        dontUnpack = true;
+        buildInputs = [ pkgs.libva ];
+        buildPhase = ''
+          $CC -shared -fPIC -O2 -fvisibility=hidden \
+            -o i965dec_drv_video.so ${./va_decode_only.c} -ldl
+        '';
+        installPhase = ''
+          install -Dm755 i965dec_drv_video.so $out/lib/dri/i965dec_drv_video.so
+        '';
+      };
+
       launch = pkgs.writeShellScript "discord-phoenix-launch" ''
         set -eu
         ROOT="$HOME/.local/share/discordcanary-phoenix"
@@ -59,6 +76,13 @@
         mkdir -p "$DISCORD_USER_DATA_DIR"
         export LD_LIBRARY_PATH="/run/opengl-driver/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
         export VK_ADD_DRIVER_FILES=/run/opengl-driver/share/vulkan/icd.d
+        # NixOS's /etc/zoneinfo points into /etc/static, which the FHS sandbox
+        # lacks, so /etc/localtime dangles and Phoenix shows UTC.
+        if [ -z "''${TZ:-}" ]; then
+          tz=$(readlink /.host-etc/localtime 2>/dev/null || true)
+          case "$tz" in */zoneinfo/*) export TZ="''${tz#*/zoneinfo/}" ;; esac
+        fi
+        export TZDIR=${pkgs.tzdata}/share/zoneinfo
 
         PHX=$(ls -d "$ROOT"/phoenix-* 2>/dev/null | sort -V | tail -1)
         if [ "''${1:-}" = "--host" ] || [ -z "$PHX" ]; then
@@ -77,9 +101,12 @@
           export VK_INSTANCE_LAYERS=VK_LAYER_TEST_conformance_shim
         fi
         export ZED_DEVICE_ID=0166 # gpui's GPU blocklist does not know about IVB
-        if [ -z "''${PHOENIX_VAAPI:-}" ]; then
-          export LIBVA_DRIVER_NAME=none LIBVA_DRIVERS_PATH=/nonexistent
-        fi
+        # Default: VA-API decode only; PHOENIX_VAAPI=1 gives the full i965
+        # driver (VA-API encode too), PHOENIX_VAAPI=none hides VA-API entirely.
+        case "''${PHOENIX_VAAPI:-}" in
+          "") export LIBVA_DRIVER_NAME=i965dec LIBVA_DRIVERS_PATH=${vaDecodeOnly}/lib/dri ;;
+          none) export LIBVA_DRIVER_NAME=none LIBVA_DRIVERS_PATH=/nonexistent ;;
+        esac
         ${lib.concatStrings (lib.mapAttrsToList (k: v: "export ${k}=\"${v}\"\n") cfg.env)}
         exec "$PHX/DiscordCanary" "$@"
       '';
