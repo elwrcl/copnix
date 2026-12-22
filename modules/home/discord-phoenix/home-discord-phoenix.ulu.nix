@@ -69,8 +69,13 @@
             ''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true} "$@"
         fi
 
-        export VK_ADD_LAYER_PATH="${conformanceShim}/share/vulkan/explicit_layer.d"
-        export VK_INSTANCE_LAYERS=VK_LAYER_TEST_conformance_shim
+        if [ -n "''${PHOENIX_GL:-}" ]; then
+          # Hide every Vulkan driver so wgpu falls back to its GLES backend.
+          export VK_LOADER_DRIVERS_SELECT=none-on-purpose
+        else
+          export VK_ADD_LAYER_PATH="${conformanceShim}/share/vulkan/explicit_layer.d"
+          export VK_INSTANCE_LAYERS=VK_LAYER_TEST_conformance_shim
+        fi
         export ZED_DEVICE_ID=0166 # gpui's GPU blocklist does not know about IVB
         if [ -z "''${PHOENIX_VAAPI:-}" ]; then
           export LIBVA_DRIVER_NAME=none LIBVA_DRIVERS_PATH=/nonexistent
