@@ -73,6 +73,10 @@
     luciole = {
       url = "github:noctalia-dev/luciole/cachix";
     };
+    # no nixpkgs follows: keeps ayugram-desktop.cachix.org hits
+    ayugram-desktop = {
+      url = "github:ndfined-crp/ayugram-desktop";
+    };
     nyi = {
       url = "github:elwrcl/nyi";
       inputs.nixpkgs.follows = "nixpkgs";
