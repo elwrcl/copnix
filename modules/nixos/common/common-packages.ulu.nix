@@ -12,7 +12,6 @@
         # random
         onlyoffice-desktopeditors
         whatsapp-electron
-        telegram-desktop
         prismlauncher
         speedtest-cli
         gparted-full
